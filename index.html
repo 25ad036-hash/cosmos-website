@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COSMOS — Journey Through the Cosmos</title>
+  <meta name="description"
+    content="Explore a cinematic 3D spiral galaxy, interactive solar system, the Milky Way, and astronauts in zero gravity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;700;800;900&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#home" class="brand" aria-label="COSMOS Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">COSMOS</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-section="Home">Home</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#solar-system" class="nav-link" data-section="Solar System">Solar System</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#galaxy" class="nav-link" data-section="Galaxy">Galaxy</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#astronauts" class="nav-link" data-section="Astronauts">Astronauts</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#deep-space" class="nav-link" data-section="Deep Space">Deep Space</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#facts" class="nav-link" data-section="Facts">Facts</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#quiz" class="nav-link" data-section="Quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Stage 1: Hero Section -->
+    <section class="hero" id="home">
+      <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+      <div class="space-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <h1 class="hero-title">JOURNEY THROUGH THE COSMOS</h1>
+        <p class="hero-subtitle">
+          Scroll to travel from our solar system to the edge of the universe.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="cta-button" id="begin-journey-btn">
+            <span class="cta-glow" aria-hidden="true"></span>
+            <span class="cta-label">Begin the Journey</span>
+            <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-line"></span>
+        <span class="scroll-text">EXPLORE</span>
+      </div>
+    </section>
+
+    <!-- Stage 2: Solar System Section -->
+    <section class="solar-section" id="solar-system" aria-label="Interactive 3D Solar System">
+      <canvas id="solar-canvas"></canvas>
+
+      <div class="solar-header">
+        <h2 class="solar-title">OUR SOLAR SYSTEM</h2>
+        <p class="solar-subtitle">Hover over any planet to identify &bull; Click to inspect</p>
+      </div>
+
+      <div class="planet-hover-label" id="planet-hover-label" aria-hidden="true"></div>
+      <div class="planet-dock" id="planet-dock" aria-label="Quick planet selector"></div>
+
+      <aside class="planet-panel" id="planet-panel" aria-label="Selected planet details" aria-hidden="true"
+        data-lenis-prevent>
+        <div class="panel-handle" aria-hidden="true"></div>
+        <div class="panel-header">
+          <div>
+            <span class="panel-type" id="panel-type">Terrestrial Planet</span>
+            <h3 class="panel-name" id="panel-name">Earth</h3>
+          </div>
+          <button type="button" class="back-system-btn" id="back-to-system-btn">
+            &larr; Back to system
+          </button>
+        </div>
+
+        <p class="panel-desc" id="panel-desc">The only known planet with life.</p>
+
+        <div class="panel-stats">
+          <div class="stat-card">
+            <span class="stat-label">Diameter</span>
+            <strong class="stat-value" id="stat-diameter">12,742 km</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Avg Temp</span>
+            <strong class="stat-value" id="stat-temp">15°C</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Moons</span>
+            <strong class="stat-value" id="stat-moons">1 moon</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Day Length</span>
+            <strong class="stat-value" id="stat-day">24 hours</strong>
+          </div>
+        </div>
+
+        <div class="weight-calc">
+          <div class="weight-calc-header">
+            <h4 class="weight-calc-title">Weight on this planet</h4>
+            <span class="gravity-badge" id="panel-gravity">1.00× Earth</span>
+          </div>
+          <div class="weight-calc-row">
+            <label class="weight-input-group" for="earth-weight-input">
+              <span class="weight-input-label">Your weight on Earth (kg)</span>
+              <input id="earth-weight-input" type="number" min="0" max="10000" step="0.5" value="70"
+                inputmode="decimal" />
+            </label>
+            <div class="weight-result">
+              <span class="weight-result-label">
+                Weight on <span id="weight-planet-name">Earth</span>
+              </span>
+              <strong class="weight-result-value" id="planet-weight-output">70.0 kg</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Stage 3 Part A: Galaxy (Milky Way) Section -->
+    <section class="galaxy-section" id="galaxy" aria-label="The Milky Way Galaxy">
+      <canvas id="galaxy-canvas"></canvas>
+
+      <div class="section-header-overlay">
+        <span class="section-kicker">THE MILKY WAY</span>
+        <h2 class="section-heading">OUR GALACTIC HOME</h2>
+      </div>
+
+      <!-- Orion Arm Beacon Label -->
+      <div class="orion-marker" id="orion-marker" aria-hidden="true">
+        <span class="orion-marker-pulse"></span>
+        <div class="orion-marker-badge">
+          <span class="orion-marker-title">You are here</span>
+          <span class="orion-marker-sub">Orion Arm</span>
+        </div>
+      </div>
+
+      <!-- Milky Way Glass Text Panel -->
+      <div class="galaxy-glass-panel">
+        <div class="galaxy-panel-accent" aria-hidden="true"></div>
+        <p class="galaxy-panel-text">
+          Our Milky Way contains 100-400 billion stars. Our Sun is just one of them, about
+          26,000 light-years from the galactic center. Light from one side to the other takes
+          around 100,000 years.
+        </p>
+      </div>
+    </section>
+
+    <!-- Stage 3 Part B: Astronauts Section -->
+    <section class="astronauts-section" id="astronauts" aria-label="Astronauts and Life in Space">
+      <div class="astronaut-stage" id="astronaut-stage">
+        <canvas id="astronaut-canvas"></canvas>
+
+        <div class="astronaut-overlay">
+          <span class="section-kicker">HUMAN SPACEFLIGHT</span>
+          <h2 class="section-heading">ASTRONAUTS IN ZERO GRAVITY</h2>
+          <p class="astronaut-subtitle">
+            Move your cursor to tilt our tethered explorer above a glowing Earth.
+          </p>
+        </div>
+      </div>
+
+      <div class="astronaut-content">
+        <div class="astronaut-facts-header">
+          <h3 class="astronaut-subheading">Astronaut Facts</h3>
+        </div>
+
+        <div class="astronaut-cards-grid" id="astronaut-cards">
+          <article class="astronaut-card">
+            <span class="card-year">1961</span>
+            <p>
+              Yuri Gagarin (1961): the first human in space, orbiting Earth once in a flight of
+              108 minutes.
+            </p>
+          </article>
+
+          <article class="astronaut-card">
+            <span class="card-year">1969</span>
+            <p>
+              Neil Armstrong and Buzz Aldrin (1969): the first humans to walk on the Moon during
+              Apollo 11.
+            </p>
+          </article>
+
+          <article class="astronaut-card">
+            <span class="card-year">1963</span>
+            <p>Valentina Tereshkova (1963): the first woman in space.</p>
+          </article>
+
+          <article class="astronaut-card">
+            <span class="card-year">1984</span>
+            <p>Rakesh Sharma (1984): the first Indian citizen in space, aboard Soyuz T-11.</p>
+          </article>
+        </div>
+
+        <div class="life-in-space">
+          <div class="life-strip-header">
+            <span class="life-strip-badge">LIFE IN SPACE</span>
+          </div>
+          <div class="life-strip-grid">
+            <div class="life-fact">
+              <span class="life-fact-num">16&times;</span>
+              <p>
+                Astronauts see about 16 sunrises and sunsets every day on the International Space
+                Station.
+              </p>
+            </div>
+            <div class="life-fact">
+              <span class="life-fact-num">+3%</span>
+              <p>Without gravity, astronauts grow up to 3% taller.</p>
+            </div>
+            <div class="life-fact">
+              <span class="life-fact-num">28,000 km/h</span>
+              <p>The ISS travels at about 28,000 km/h, circling Earth every 90 minutes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <p class="sf-brand">COSMOS</p>
+      <p class="sf-tag">Made with Three.js. Keep looking up.</p>
+      <nav class="sf-links" aria-label="Footer">
+        <a href="#">Home</a>
+        <a href="#solar-system">Solar System</a>
+        <a href="#galaxy">Galaxy</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+      <p class="sf-credit">
+        Inspired by <a href="https://www.nasa.gov" target="_blank" rel="noopener">NASA</a>.
+        "Astronaut" 3D model by Jungle Jim, via Sketchfab.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
